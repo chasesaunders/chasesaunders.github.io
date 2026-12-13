@@ -1,49 +1,448 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Chase Saunders | CS 499 ePortfolio</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 800px; margin: 0 auto; padding: 1rem; line-height: 1.6; color: #222; }
-    header { border-bottom: 2px solid #1f4e79; margin-bottom: 1rem; }
-    h1 { color: #1f4e79; margin-bottom: 0.2rem; }
-    nav a { margin-right: 1rem; color: #1f4e79; font-weight: 600; text-decoration: none; }
-    nav a:hover { text-decoration: underline; }
-    footer { margin-top: 2rem; font-size: 0.9rem; color: #666; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>Chase Saunders</h1>
-    <p>Computer Science Capstone ePortfolio (CS 499)</p>
-    <nav>
-      <a href="#about">About</a>
-      <a href="#artifacts">Artifacts</a>
-      <a href="#review">Code Review</a>
-    </nav>
-  </header>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Chase Saunders's computer science capstone portfolio, featuring full-stack Travlr enhancements."
+    >
+    <title>Chase Saunders | Computer Science ePortfolio</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #172437;
+        --muted: #4a5a70;
+        --blue: #164e78;
+        --blue-dark: #103653;
+        --pale: #eef5fa;
+        --line: #d3deea;
+        --white: #fff;
+        --shadow: 0 12px 32px rgb(23 36 55 / 7%);
+      }
 
-  <main>
-    <section id="about">
-      <h2>Professional Self-Assessment</h2>
-      <p>Coming soon.</p>
-    </section>
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background: #f7f9fc;
+        color: var(--ink);
+        font: 1rem/1.7 system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      a { color: var(--blue); }
+      a:hover { color: var(--blue-dark); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid #d78319;
+        outline-offset: 3px;
+      }
+      .skip-link {
+        position: absolute;
+        left: 1rem;
+        top: -5rem;
+        z-index: 5;
+        padding: .65rem 1rem;
+        background: var(--white);
+      }
+      .skip-link:focus { top: 1rem; }
+      .wrap { width: min(1120px, calc(100% - 2rem)); margin: 0 auto; }
+      .hero {
+        padding: 3.5rem 0 2.5rem;
+        background: linear-gradient(125deg, #123650, #1d5e89);
+        color: var(--white);
+      }
+      .hero h1 {
+        margin: 0;
+        font-size: clamp(2.2rem, 5vw, 3.7rem);
+        line-height: 1.12;
+        letter-spacing: -.035em;
+      }
+      .hero p { max-width: 720px; margin: 1rem 0 0; color: #e4eff7; }
+      .eyebrow {
+        margin: 0 0 .4rem;
+        color: #d4e9f8;
+        font-size: .82rem;
+        font-weight: 750;
+        letter-spacing: .12em;
+        text-transform: uppercase;
+      }
+      .nav-shell { background: var(--white); border-bottom: 1px solid var(--line); }
+      nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .35rem 1.2rem;
+        padding: .8rem 0;
+      }
+      nav a { font-weight: 700; text-decoration: none; }
+      main { padding: 2rem 0 4rem; }
+      section { scroll-margin-top: 1rem; margin: 0 0 1.5rem; }
+      .panel {
+        padding: clamp(1.2rem, 3vw, 2rem);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        background: var(--white);
+        box-shadow: var(--shadow);
+      }
+      h2 { margin: 0 0 1rem; font-size: clamp(1.45rem, 3vw, 2rem); line-height: 1.25; }
+      h3 { margin: 0 0 .6rem; font-size: 1.2rem; line-height: 1.35; }
+      h4 { margin: 1.2rem 0 .35rem; font-size: 1rem; }
+      p { margin: .55rem 0; }
+      .muted { color: var(--muted); }
+      .grid { display: grid; gap: 1rem; }
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .card {
+        min-width: 0;
+        padding: 1.15rem;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        background: #fff;
+      }
+      .card p:first-of-type { margin-top: .3rem; }
+      .tag {
+        display: inline-block;
+        margin-bottom: .65rem;
+        padding: .16rem .6rem;
+        border-radius: 99px;
+        background: var(--pale);
+        color: var(--blue-dark);
+        font-size: .78rem;
+        font-weight: 750;
+      }
+      .links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-top: .8rem; }
+      .button {
+        display: inline-block;
+        padding: .62rem .95rem;
+        border: 2px solid var(--blue);
+        border-radius: 8px;
+        background: var(--blue);
+        color: var(--white);
+        font-weight: 750;
+        text-decoration: none;
+      }
+      .button:hover { background: var(--blue-dark); color: var(--white); }
+      .button.secondary { background: var(--white); color: var(--blue); }
+      .notice {
+        padding: 1rem 1.1rem;
+        border-left: 4px solid #ad6d10;
+        border-radius: 6px;
+        background: #fff7e8;
+      }
+      ul { padding-left: 1.25rem; }
+      li + li { margin-top: .35rem; }
+      code {
+        overflow-wrap: anywhere;
+        padding: .08rem .3rem;
+        border-radius: 4px;
+        background: #f0f3f7;
+        font-size: .92em;
+      }
+      .outcome-list { columns: 2; column-gap: 2rem; }
+      .outcome-list li { break-inside: avoid; margin-bottom: .7rem; }
+      footer {
+        padding: 1.5rem 0 2rem;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        text-align: center;
+      }
+      @media (max-width: 760px) {
+        .grid-2, .grid-3 { grid-template-columns: 1fr; }
+        .outcome-list { columns: 1; }
+        .hero { padding-top: 2.5rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Computer Science Capstone · CS 499</p>
+        <h1>Chase Saunders</h1>
+        <p>
+          Software engineering portfolio demonstrating full-stack development,
+          algorithmic problem solving, database design, and security-minded practice.
+        </p>
+      </div>
+    </header>
+    <div class="nav-shell">
+      <nav class="wrap" aria-label="Main navigation">
+        <a href="#self-assessment">Self-Assessment</a>
+        <a href="#artifact">Travlr Artifact</a>
+        <a href="#enhancements">Enhancements</a>
+        <a href="#source">Source Code</a>
+        <a href="#review">Code Review</a>
+      </nav>
+    </div>
 
-    <section id="artifacts">
-      <h2>Artifacts</h2>
-      <ul>
-        <li><a href="https://github.com/chasesaunders/cs465-fullstack">Travlr Getaways</a> (CS 465 full-stack application)</li>
-        <li>Enhancements: planned</li>
-      </ul>
-    </section>
+    <main id="main" class="wrap">
+      <section id="self-assessment" class="panel">
+        <h2>Professional Self-Assessment</h2>
+        <p>
+          My computer science coursework has helped me develop a practical
+          software-engineering approach: understand the problem and its users,
+          choose an appropriate design, validate important assumptions, and test
+          the result. My professional focus is software engineering. I value
+          maintainable solutions, clear technical communication, and security
+          considered throughout development rather than added at the end.
+        </p>
 
-    <section id="review">
-      <h2>Code Review Video</h2>
-      <p>Coming soon.</p>
-    </section>
-  </main>
+        <h3>Learning beyond the portfolio artifact</h3>
+        <p>
+          My CS 350 thermostat project provided experience beyond Travlr. It
+          combined temperature sensing, state-based behavior, display updates,
+          and hardware input/output. Working through it helped me see how software
+          behavior depends on program structure and its operating environment.
+          Secure-coding coursework also showed me how validation, access controls,
+          and safe data handling reduce software risk.
+        </p>
 
-  <footer>&copy; Chase Saunders</footer>
-</body>
+        <h3>Collaboration and communication</h3>
+        <p>
+          I try to make technical work useful to others by explaining decisions,
+          documenting setup and behavior, and making errors actionable. Travlr
+          serves travelers and administrators with different needs, which shaped
+          how I considered its search, reservation, and administration flows.
+          The code-review walkthrough and milestone narratives gave me practice
+          explaining technical choices to an instructor and a professional
+          audience. The capstone enhancements were primarily individual work,
+          so they do not by themselves demonstrate extensive team collaboration.
+          In a team, I would support shared decisions with clear ownership,
+          reviewable changes, tests, and respectful discussion of alternatives.
+        </p>
+
+        <h3>Algorithms, engineering, databases, and security</h3>
+        <p>
+          Travlr’s recommendation feature uses a bounded min-heap to keep the
+          top <em>k</em> trips, with deterministic tie-breaking. Ranking takes
+          <code>O(n log k + k log k)</code> time and <code>O(k)</code> additional
+          ranking space, compared with <code>O(n log n)</code> time and
+          <code>O(n)</code> space for sorting all candidates. I tested it against
+          a full-sort reference and covered ties and result boundaries.
+        </p>
+        <p>
+          The database enhancement changed trip prices to validated numeric
+          values, added a dry-run-first migration, moved price filtering into
+          MongoDB, and added cursor pagination, a compound index, and a resort
+          aggregation report. In a controlled 203-record test, the indexed query
+          examined 12 documents compared with 203 for the collection-scan
+          baseline. This is test evidence, not a production-scale benchmark.
+          The software-design enhancement separated trip and reservation
+          operations into services, centralized validation and error handling,
+          improved administrator feedback, and expanded automated tests.
+        </p>
+        <p>
+          I approach security as a design responsibility. In Travlr, public
+          registration assigns the customer role, protected operations check
+          authentication and authorization, request data is validated, unexpected
+          server details are not returned to clients, and the migration stops
+          rather than silently converting invalid records.
+        </p>
+
+        <h3>How the portfolio fits together</h3>
+        <p>
+          The portfolio presents one full-stack artifact through three connected
+          enhancements: software design improves structure and reliability; the
+          recommendation feature demonstrates algorithm and data-structure
+          choices; and the database work improves typed data, search, pagination,
+          and reporting. Together with the code-review video and narratives, these
+          materials show how I analyze a system, make trade-offs, implement
+          changes, test them, and communicate evidence. Outcomes 2, 3, and 4 are
+          most directly evidenced by communication, measured algorithm and query
+          decisions, and full-stack implementation. Outcomes 1 and 5 are
+          supported through work designed for multiple audiences and
+          security-minded validation; direct team experience remains an area for
+          continued growth.
+        </p>
+        <h3>Program outcomes</h3>
+        <ul class="outcome-list">
+          <li>
+            <strong>Outcome 1 — Collaboration:</strong> maintainable code,
+            tests, and documentation support shared work; direct team experience
+            remains an area for growth.
+          </li>
+          <li>
+            <strong>Outcome 2 — Communication:</strong> the code-review video,
+            narratives, documentation, and portfolio explain technical decisions
+            to different audiences.
+          </li>
+          <li>
+            <strong>Outcome 3 — Algorithms:</strong> the top-k heap and query-plan
+            comparison demonstrate algorithmic choices and trade-off evaluation.
+          </li>
+          <li>
+            <strong>Outcome 4 — Computing practice:</strong> full-stack
+            implementation, database design, and testing improve a working
+            application.
+          </li>
+          <li>
+            <strong>Outcome 5 — Security:</strong> input validation,
+            authorization, safe errors, and migration safeguards protect
+            application and data integrity.
+          </li>
+        </ul>
+        <div class="links">
+          <a class="button" href="documents/Professional_Self_Assessment.docx">
+            Download self-assessment (Word)
+          </a>
+        </div>
+      </section>
+
+      <section id="artifact" class="panel">
+        <h2>Featured Artifact: Travlr Getaways</h2>
+        <p>
+          Travlr Getaways is a full-stack travel-booking application created for
+          CS 465: Full Stack Development before CS 499. It includes a customer
+          website, an Angular administrator application, an Express API, and a
+          MongoDB database accessed through Mongoose. Customers can find trips,
+          register, and manage reservations; administrators manage trips and
+          customer accounts.
+        </p>
+        <p class="muted">
+          The source archive separates the original project from the enhanced
+          project. The enhanced version contains all three capstone enhancements.
+        </p>
+        <div class="links">
+          <a class="button" href="artifacts/downloads/Travlr_Original_and_Enhanced_Source.zip">
+            Download original and enhanced source
+          </a>
+          <a class="button secondary" href="artifacts/travlr-source/original/travlr/README.md">
+            Read original project README
+          </a>
+          <a class="button secondary" href="artifacts/travlr-source/enhanced/travlr/README.md">
+            Read enhanced project README
+          </a>
+        </div>
+      </section>
+
+      <section id="enhancements" class="panel">
+        <h2>Enhancements and Narratives</h2>
+        <div class="grid grid-3">
+          <article class="card">
+            <span class="tag">Enhancement One</span>
+            <h3>Software Design and Engineering</h3>
+            <p>
+              Refactored trip and reservation operations into services, added
+              reusable validation and centralized safe errors, improved
+              administrator feedback, and expanded tests and documentation.
+            </p>
+            <h4>Representative source</h4>
+            <ul>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/services/trips.js">Trip service</a></li>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/middleware/validate-request.js">Request validation</a></li>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/middleware/error-handler.js">Error handling</a></li>
+            </ul>
+            <details>
+              <summary>Milestone Two submitted narrative</summary>
+              <p>
+                <a href="documents/499%20Milestone%20Two.docx">
+                  Download the submitted narrative (Word)
+                </a>
+              </p>
+            </details>
+          </article>
+          <article class="card">
+            <span class="tag">Enhancement Two</span>
+            <h3>Algorithms and Data Structures</h3>
+            <p>
+              Added preference-based trip recommendations using a streamed,
+              bounded min-heap with deterministic ranking and documented
+              time/space trade-offs.
+            </p>
+            <h4>Representative source</h4>
+            <ul>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/utils/top-k-recommendations.js">Top-k min-heap</a></li>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/services/trips.js">Recommendation service</a></li>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/test/services.test.js">Ranking tests</a></li>
+            </ul>
+            <details>
+              <summary>Milestone Three submitted narrative</summary>
+              <p>
+                <a href="documents/4-2%20Milestone%20Three.docx">
+                  Download the submitted narrative (Word)
+                </a>
+              </p>
+            </details>
+          </article>
+          <article class="card">
+            <span class="tag">Enhancement Three</span>
+            <h3>Databases</h3>
+            <p>
+              Converted trip prices to numbers, added a guarded migration,
+              MongoDB-side filtering, cursor pagination, an index, and an
+              administrator-only resort aggregation report.
+            </p>
+            <h4>Representative source</h4>
+            <ul>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/models/travlr.js">Numeric trip model and index</a></li>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/scripts/migrate-trip-prices.js">Price migration</a></li>
+              <li><a href="artifacts/travlr-source/enhanced/travlr/app_api/services/trip-reports.js">Resort aggregation</a></li>
+            </ul>
+            <details>
+              <summary>Milestone Four submitted narrative</summary>
+              <p>
+                <a href="documents/CS%20499%20MILESTONE%20FOUR.docx">
+                  Download the submitted narrative (Word)
+                </a>
+              </p>
+            </details>
+          </article>
+        </div>
+      </section>
+
+      <section id="source" class="panel">
+        <h2>Source and Validation</h2>
+        <p>
+          The downloadable source archive includes the original CS 465 project
+          and the enhanced project in separate folders. The enhanced version
+          includes the three CS 499 changes and tests.
+        </p>
+        <ul>
+          <li>Backend and API: 26 tests passed.</li>
+          <li>Angular administrator application: 4 tests passed.</li>
+          <li>The Angular production build succeeded with a bundle-size warning.</li>
+          <li>
+            In a controlled query-plan test, the index query examined 12 documents
+            versus 203 for a collection scan.
+          </li>
+        </ul>
+        <p class="notice">
+          The price migration was tested with isolated data but was not applied to
+          an existing user or production database. A real migration should follow
+          a database backup and review of the dry-run report.
+        </p>
+      </section>
+
+      <section id="review" class="panel">
+        <h2>Informal Code Review</h2>
+        <p>
+          The 34-minute code-review recording is hosted on Google Drive. Open it
+          using the link below. Viewers may need to be signed in if Drive sharing
+          is restricted.
+        </p>
+        <div class="links">
+          <a
+            class="button"
+            href="https://drive.google.com/file/d/1BZZs7YBW-CQXIau1ItSUSC94ON3Q9E22/view?usp=sharing"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Watch the code-review video
+          </a>
+        </div>
+        <p class="muted">
+          If the video should be viewable by portfolio visitors, set Drive access
+          to “Anyone with the link” as Viewer and test the link in a private
+          browser window.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>Chase Saunders · Computer Science Capstone ePortfolio</p>
+      </div>
+    </footer>
+  </body>
 </html>

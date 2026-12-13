@@ -1,0 +1,75 @@
+<div class="card shadow-sm trip-form">
+  <div class="card-body p-4">
+    <h2 class="mb-4">Add Trip</h2>
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+
+    <form [formGroup]="addForm" (ngSubmit)="onSubmit()">
+      <div class="row g-3">
+        <div class="col-md-6">
+          <label class="form-label" for="code">Code</label>
+          <input id="code" type="text" class="form-control" formControlName="code" />
+          <div *ngIf="submitted && f['code'].errors" class="form-error">Trip Code is required.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="name">Name</label>
+          <input id="name" type="text" class="form-control" formControlName="name" />
+          <div *ngIf="submitted && f['name'].errors" class="form-error">Name is required.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="length">Length</label>
+          <input id="length" type="text" class="form-control" formControlName="length" />
+          <div *ngIf="submitted && f['length'].errors" class="form-error">Length is required.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="start">Start</label>
+          <input id="start" type="date" class="form-control" formControlName="start" />
+          <div *ngIf="submitted && f['start'].errors" class="form-error">Date is required.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="resort">Resort</label>
+          <input id="resort" type="text" class="form-control" formControlName="resort" />
+          <div *ngIf="submitted && f['resort'].errors" class="form-error">Resort is required.</div>
+        </div>
+
+        <div class="col-md-6">
+          <label class="form-label" for="perPerson">Per Person</label>
+          <input id="perPerson" type="number" min="0" step="0.01" class="form-control" formControlName="perPerson" />
+          <div *ngIf="submitted && f['perPerson'].errors" class="form-error">
+            Enter a valid non-negative price.
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label" for="image">Image Name</label>
+          <input id="image" type="text" class="form-control" formControlName="image" />
+          <div *ngIf="submitted && f['image'].errors" class="form-error">
+            Image Name is required.
+          </div>
+        </div>
+
+        <div class="col-12">
+          <label class="form-label" for="description">Description</label>
+          <textarea
+            id="description"
+            class="form-control"
+            rows="5"
+            formControlName="description"
+          ></textarea>
+          <div *ngIf="submitted && f['description'].errors" class="form-error">
+            Description is required.
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 d-flex justify-content-end">
+        <button class="btn btn-primary" type="submit" [disabled]="isSaving">
+          {{ isSaving ? 'Saving...' : 'Save' }}
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

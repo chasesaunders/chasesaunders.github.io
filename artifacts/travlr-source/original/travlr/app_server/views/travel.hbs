@@ -1,0 +1,69 @@
+<div id="page">
+	{{> header}}
+	<div id="contents">
+		<div class="box">
+			<div>
+				<div class="body">
+					<h1>Find your next trip</h1>
+					<form class="trip-search" method="get" action="/travel">
+						<label for="location">Destination</label>
+						<input id="location" name="location" type="search" value="{{filters.location}}" placeholder="Search resorts">
+						<label for="maxPrice">Maximum price per person</label>
+						<input id="maxPrice" name="maxPrice" type="number" min="0" step="1" value="{{filters.maxPrice}}" placeholder="Any price">
+						<button type="submit">Search trips</button>
+						<a href="/travel">Clear</a>
+					</form>
+					<ul id="sites">
+						{{#each trips}}
+						<li>
+							<img src="/images/{{this.image}}" alt="{{this.name}}">
+							<h2><a href="/travel">{{this.name}}</a></h2>
+														<p><strong>{{this.resort}}</strong> · {{this.length}} · {{this.perPerson}} per person · Departing {{date this.start "MMM D, YYYY"}}</p>
+							<p>
+								{{this.description}}
+							</p>
+							<button class="reserve-trip" type="button" data-trip-code="{{this.code}}">Reserve this trip</button>
+						</li>
+						{{else}}
+						<li>No trips are currently available.</li>
+						{{/each}}
+					</ul>
+					<section class="customer-account" id="account-area" aria-labelledby="account-title">
+						<h2 id="account-title">Your Travlr account</h2>
+						<p class="account-message" id="account-message" role="status" aria-live="polite"></p>
+						<div id="signed-out">
+							<div class="account-forms">
+								<form class="account-form" data-account-action="login">
+									<h3>Sign in</h3>
+									<label for="login-email">Email</label>
+									<input id="login-email" name="email" type="email" autocomplete="email" required>
+									<label for="login-password">Password</label>
+									<input id="login-password" name="password" type="password" autocomplete="current-password" required>
+									<button type="submit">Sign in</button>
+								</form>
+								<form class="account-form" data-account-action="register">
+									<h3>Create an account</h3>
+									<label for="register-name">Name</label>
+									<input id="register-name" name="name" autocomplete="name" required maxlength="100">
+									<label for="register-email">Email</label>
+									<input id="register-email" name="email" type="email" autocomplete="email" required>
+									<label for="register-password">Password (10 characters minimum)</label>
+									<input id="register-password" name="password" type="password" autocomplete="new-password" minlength="10" required>
+									<button type="submit">Create account</button>
+								</form>
+							</div>
+						</div>
+						<div id="signed-in" hidden>
+							<p>Signed in as <strong id="customer-name"></strong></p>
+							<button id="refresh-itinerary" type="button">View itinerary</button>
+							<button id="sign-out" type="button">Sign out</button>
+							<ul id="itinerary-list"></ul>
+						</div>
+					</section>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<script src="/js/travel.js" defer></script>
+{{> footer}}

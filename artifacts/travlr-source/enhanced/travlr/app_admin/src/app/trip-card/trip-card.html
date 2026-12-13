@@ -1,0 +1,20 @@
+<div class="card h-100 shadow-sm">
+  <img [src]="'assets/images/' + trip.image" class="trip-card__image" [alt]="trip.name" />
+  <div class="card-body d-flex flex-column">
+    <div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+    <h4 class="card-title">{{ trip.name }}</h4>
+    <h6 class="text-muted">{{ trip.resort }}</h6>
+    <p class="mt-3 mb-3">{{ trip.length }} only {{ trip.perPerson | currency }} per person</p>
+    <div class="d-flex gap-2 mt-auto">
+      <button class="btn btn-outline-primary" type="button" (click)="editTrip(trip)">Edit</button>
+      <button
+        class="btn btn-outline-danger"
+        type="button"
+        [disabled]="isDeleting"
+        (click)="deleteTrip(trip)"
+      >
+        {{ isDeleting ? 'Deleting...' : 'Delete' }}
+      </button>
+    </div>
+  </div>
+</div>

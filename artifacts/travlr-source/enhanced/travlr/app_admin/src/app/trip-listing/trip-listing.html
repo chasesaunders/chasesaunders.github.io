@@ -1,0 +1,38 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h2 class="mb-0">Trip Listings</h2>
+  <button class="btn btn-primary" type="button" (click)="addTrip()">Add Trip</button>
+</div>
+
+<div *ngIf="isLoading" class="alert alert-info" role="status">Loading trips...</div>
+<div *ngIf="errorMessage" class="alert alert-danger" role="alert">{{ errorMessage }}</div>
+<div *ngIf="!isLoading && !errorMessage && message" class="alert alert-info" role="status">
+  {{ message }}
+</div>
+
+<div *ngIf="!isLoading && !errorMessage && trips.length > 0" class="row g-4">
+  <app-trip-card
+    *ngFor="let trip of trips"
+    [trip]="trip"
+    (deleted)="removeTrip($event)"
+    class="col-12 col-md-6 col-xl-4"
+  ></app-trip-card>
+</div>
+
+<nav *ngIf="!isLoading && !errorMessage" class="d-flex justify-content-between mt-4" aria-label="Trip pages">
+  <button
+    class="btn btn-outline-secondary"
+    type="button"
+    [disabled]="cursorHistory.length === 0"
+    (click)="loadPreviousPage()"
+  >
+    Previous
+  </button>
+  <button
+    class="btn btn-outline-primary"
+    type="button"
+    [disabled]="!nextCursor"
+    (click)="loadNextPage()"
+  >
+    Next
+  </button>
+</nav>

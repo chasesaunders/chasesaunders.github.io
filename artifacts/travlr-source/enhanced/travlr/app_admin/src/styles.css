@@ -1,0 +1,41 @@
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f5f5f5;
+}
+
+img {
+  max-width: 100%;
+}
+
+.loading-indicator {
+  position: fixed;
+  inset: 0;
+  display: none;
+}
+
+.app-shell {
+  min-height: 100vh;
+}
+
+.card {
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.trip-card__image {
+  height: 220px;
+  object-fit: cover;
+}
+
+.trip-form {
+  max-width: 700px;
+  margin: 0 auto;
+}
+
+.form-error {
+  color: #dc3545;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}

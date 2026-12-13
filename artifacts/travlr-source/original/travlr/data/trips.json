@@ -1,0 +1,52 @@
+[
+  {
+    "code": "GALL01",
+    "name": "Gale Reef",
+    "length": "4 nights / 5 days",
+    "start": "2026-10-15T00:00:00.000Z",
+    "resort": "Emerald Bay Resort",
+    "perPerson": "$799",
+    "image": "reef1.jpg",
+    "description": "Gale Reef: Explore sheltered coves and colorful coral gardens near Emerald Bay Resort. Enjoy a relaxed coastal stay with time for reef excursions and quiet evenings by the water."
+  },
+  {
+    "code": "DAWS02",
+    "name": "Dawson's Reef",
+    "length": "3 nights / 4 days",
+    "start": "2026-11-03T00:00:00.000Z",
+    "resort": "Dawson's Ocean Lodge",
+    "perPerson": "$649",
+    "image": "reef2.jpg",
+    "description": "Dawson's Reef: Use Dawson's Ocean Lodge as a comfortable base for a short coastal escape. Spend your days exploring the reef and shoreline, with plenty of time to unwind."
+  },
+  {
+    "code": "CLAI03",
+    "name": "Claire's Reef",
+    "length": "5 nights / 6 days",
+    "start": "2026-12-10T00:00:00.000Z",
+    "resort": "Claire's Reef Retreat",
+    "perPerson": "$999",
+    "image": "reef3.jpg",
+    "description": "Claire's Reef: Slow down at Claire's Reef Retreat, where scenic coastal surroundings set the pace for a restorative getaway. Make time for the beach, nearby sights, and relaxed evenings."
+  },
+  {
+    "code": "PALM04",
+    "name": "Palm Cove Sailing Escape",
+    "length": "6 nights / 7 days",
+    "start": "2027-02-18T00:00:00.000Z",
+    "resort": "Palm Cove Resort",
+    "perPerson": "$1,199",
+    "image": "reef2.jpg",
+    "description": "Spend a week exploring warm-water reefs, quiet beaches, and the coastal villages around Palm Cove."
+  },
+  {
+    "code": "MAYA05",
+    "name": "Mayan Coast Getaway",
+    "length": "4 nights / 5 days",
+    "start": "2027-03-21T00:00:00.000Z",
+    "resort": "Tulum Shore Retreat",
+    "perPerson": "$899",
+    "image": "reef3.jpg",
+    "description": "Pair a relaxing coastal stay with guided visits to local heritage sites and clear-water lagoons."
+  }
+]

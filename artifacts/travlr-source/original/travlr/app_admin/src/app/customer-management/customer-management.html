@@ -1,0 +1,22 @@
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h1 class="h3 mb-0">Customer accounts</h1>
+  <span class="text-muted">{{ customers.length }} customers</span>
+</div>
+<p *ngIf="message" class="alert alert-info" role="status">{{ message }}</p>
+<div class="table-responsive">
+  <table class="table table-striped align-middle">
+    <thead>
+      <tr><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Created</th><th scope="col">Status</th><th scope="col">Action</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let customer of customers">
+        <td>{{ customer.name }}</td>
+        <td>{{ customer.email }}</td>
+        <td>{{ customer.createdAt | date: 'mediumDate' }}</td>
+        <td>{{ customer.active ? 'Active' : 'Disabled' }}</td>
+        <td><button class="btn btn-sm" [class.btn-outline-danger]="customer.active" [class.btn-outline-success]="!customer.active" type="button" (click)="toggleStatus(customer)">{{ customer.active ? 'Disable' : 'Enable' }}</button></td>
+      </tr>
+      <tr *ngIf="customers.length === 0"><td colspan="5" class="text-center text-muted py-4">No customer accounts yet.</td></tr>
+    </tbody>
+  </table>
+</div>
